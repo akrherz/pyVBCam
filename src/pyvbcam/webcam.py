@@ -14,7 +14,7 @@ class BasicWebcam:
 
     PREFIX = ""
 
-    def __init__(self, config: WebCamConfig, settings: dict = None):
+    def __init__(self, config: WebCamConfig, settings: dict | None = None):
         """Constructor.
 
         args:
@@ -24,7 +24,8 @@ class BasicWebcam:
         # hold the config object
         self.config = config
         self.webbase = (
-            f"http://{config.ip if config.fqdn is None else config.fqdn}:"
+            f"{config.protocol}://"
+            f"{config.ip if config.fqdn is None else config.fqdn}:"
             f"{config.port}"
         )
         self.httpauth = httpx.DigestAuth(config.username, config.password)
@@ -52,6 +53,7 @@ class BasicWebcam:
             f"{self.webbase}{self.PREFIX}/{s}",
             auth=self.httpauth,
             timeout=30,
+            verify=False,
         )
         logging.debug("HTTP request => %s, status = %s", s, req.status_code)
         if req.status_code == 401 and isinstance(
@@ -65,6 +67,7 @@ class BasicWebcam:
                 f"{self.webbase}{self.PREFIX}/{s}",
                 auth=self.httpauth,
                 timeout=30,
+                verify=False,
             )
             logging.debug(
                 "HTTP request => %s, status = %s", s, req.status_code
