@@ -15,7 +15,9 @@ from pyvbcam.webcam import BasicWebcam
 
 
 @with_sqlalchemy_conn("mesosite")
-def get_vbcam(camid: str, conn: Connection = None, settings: dict = None):
+def get_vbcam(
+    camid: str, conn: Connection | None = None, settings: dict | None = None
+):
     """Return a vbcam object for this camera ID"""
     res = conn.execute(
         sql_helper("""
@@ -37,6 +39,7 @@ def get_vbcam(camid: str, conn: Connection = None, settings: dict = None):
         port=row["port"],
         res=row["fullres"],
         username=camutils.get_user(camid),
+        protocol=row["protocol"],
     )
     return (VAPIX if row["is_vapix"] else VBCam)(cfg, settings=settings)
 

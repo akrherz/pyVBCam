@@ -19,7 +19,7 @@ class WebCamConfig:
     """Encapsulates the configuration for a webcam."""
 
     cid: str
-    fqdn: str = None
+    fqdn: str | None = None
     ip: str = "127.0.0.1"
     lat: float = 0.0
     lon: float = 0.0
@@ -28,5 +28,6 @@ class WebCamConfig:
     password: str = ""
     port: int = 80
     res: str = "640x480"
-    scrape_url: str = None
+    scrape_url: str | None = None
     username: str = ""
+    protocol: str = "http"
